@@ -297,7 +297,7 @@
 
   <!-- Particle.js config -->
   <script>
-    particlesJS("particles-js", {
+    const particleOptions = {
       "particles": {
         "number": { "value": 70, "density": { "enable": true, "value_area": 800 } },
         "color": { "value": "#2575fc" },
@@ -319,11 +319,14 @@
         }
       },
       "retina_detect": true
-    });
+    };
+    if (typeof particlesJS === "function") {
+      particlesJS("particles-js", particleOptions);
+    }
   </script>
   <!-- Typed.js config -->
   <script>
-    var typed = new Typed('#typed', {
+    const typedOptions = {
       strings: [
         "Java Full Stack Developer",
         "Java & Spring Boot Enthusiast",
@@ -338,7 +341,12 @@
       loop: true,
       showCursor: true,
       cursorChar: '|'
-    });
+    };
+    if (typeof Typed === "function") {
+      new Typed('#typed', typedOptions);
+    } else {
+      document.getElementById('typed').textContent = typedOptions.strings[0];
+    }
   </script>
 </body>
 </html>
